@@ -1,5 +1,21 @@
 # GambutGuard — Aldianor
 Konsep NIM akhir 2: Simulator Bagaimana Jika. Aplikasi statis HTML/CSS/JavaScript, tanpa backend. Dataset asli dosen disertakan.
+## Identitas Mahasiswa
+
+| Keterangan | Identitas |
+|---|---|
+| Nama | Aldianor |
+| NIM | H243600282 |
+| Kelas | TRPL 5A |
+| Semester | 5 |
+| Program Studi | D4 Teknologi Rekayasa Perangkat Lunak |
+| Perguruan Tinggi | Politeknik Pertanian Negeri Samarinda |
+| Mata Kuliah | Sistem Informasi Kehutanan |
+
+## Live Demo
+
+- [Website GambutGuard](https://gambutguard.vercel.app)
+- [Source Code GitHub](https://github.com/aldimty123-hash/GambutGuard)
 
 ## Menjalankan
 Buka folder di VS Code, pasang Live Server, klik kanan index.html > Open with Live Server. Alternatif: `python -m http.server 8000` lalu buka http://localhost:8000.
