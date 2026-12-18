@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>GambutGuard | Sabangau</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body>
+    <header>
+        <div><small>GAMBUTGUARD / SABANGAU</small>
+            <h1>Simulator risiko kebakaran gambut</h1>
+            <p>Eksplorasi kondisi muka air tanah dan curah hujan • UAS Sistem Informasi Kehutanan • Aldianor</p>
+        </div>
+        <nav><a href="#sim">Simulator</a><a href="#data">Data</a><a href="#metode">Metodologi</a></nav>
+    </header>
+    <main>
+        <section id="sim">
+            <h2>Bagaimana jika?</h2>
+            <div class="grid">
+                <div><label>Muka air tanah: <output id="wval"></output></label><input id="wt" type="range" min="-1.5"
+                        max="0" step="0.01" value="-0.45"><label>Curah hujan: <output id="rval"></output></label><input
+                        id="rf" type="range" min="0" max="1" step="0.001" value="0.01"><button id="reset">Reset
+                        simulasi</button></div>
+                <div id="result" class="result"><small>RISIKO SIMULASI</small>
+                    <h2 id="risk"></h2>
+                    <p id="action"></p>
+                </div>
+            </div>
+            <p>Aturan dasar WT: ≥ −0,2 m rendah; −0,4 hingga kurang dari −0,2 m sedang; −0,6 hingga kurang dari −0,4 m
+                tinggi; kurang dari −0,6 m ekstrem. Jika Rf kurang dari 0,01 (satuan asli CSV), naik satu kelas,
+                maksimum ekstrem. Ambang tambahan merupakan asumsi tugas, bukan ambang ilmiah tervalidasi.</p>
+        </section>
+        <section id="data">
+            <h2>Data dan imputasi</h2>
+            <p id="summary">Memuat CSV…</p><label>Variabel <select id="variable"></select></label> <label>Metode <select
+                    id="method">
+                    <option value="linear">Interpolasi linier</option>
+                    <option value="mean">Rata-rata bergerak</option>
+                </select></label>
+            <p class="legend">● Biru: asli &nbsp; ● Hijau: hasil imputasi &nbsp; ● Merah: data hilang (penanda di bawah
+                grafik)</p><svg id="chart" viewBox="0 0 800 280" role="img"
+                aria-label="Grafik deret waktu"></svg><button id="export">Ekspor CSV hasil imputasi</button>
+            <div class="scroll">
+                <table id="raw"></table>
+            </div>
+        </section>
+        <section>
+            <h2>Evaluasi imputasi</h2>
+            <p>10% nilai diketahui disembunyikan secara acak dengan seed tetap. Kedua metode memakai titik uji yang
+                sama. RMSE lebih kecil lebih baik; dibandingkan per variabel.</p>
+            <div class="scroll">
+                <table id="evaluation"></table>
+            </div>
+        </section>
+        <section>
+            <h2>Proyeksi muka air tanah — 4 langkah</h2>
+            <p>Regresi linier 14 pengamatan terakhir setelah imputasi linier, dipilih untuk menangkap kecenderungan
+                lokal. Curah hujan skenario mengikuti slider; bukan ramalan hujan.</p>
+            <div class="scroll">
+                <table id="forecast"></table>
+            </div>
+        </section>
+        <section id="metode">
+            <h2>Metodologi dan keterbatasan</h2>
+            <p>Aplikasi ini menggunakan dataset sabangau_sample.csv yang dibagikan dosen, berisi pengamatan harian di
+                lahan gambut Sabangau, Kalimantan Tengah. Empat variabel yang dianalisis adalah suhu, muka air tanah,
+                kelembapan tanah dan curah hujan. Nilai kosong dipertahankan sebagai data hilang pada tabel asli. Angka
+                dengan koma desimal dikonversi menjadi bilangan JavaScript. Interpolasi linier menghubungkan dua
+                pengamatan diketahui yang mengapit kekosongan. Pada batas deret, nilai terdekat digunakan. Metode
+                pembanding menggunakan rata-rata nilai asli yang tersedia dalam jendela tujuh hari (tiga hari sebelum
+                dan sesudah); bila kosong, digunakan nilai diketahui terdekat.</p>
+            <p>Evaluasi dilakukan dengan menyembunyikan sekitar sepuluh persen nilai diketahui menggunakan generator
+                acak berseed tetap agar hasil dapat diulang. RMSE dihitung dari selisih prediksi dan nilai sebenarnya
+                pada titik uji. Proyeksi muka air tanah menggunakan regresi linier empat langkah berdasarkan empat belas
+                titik terakhir. Klasifikasi mengacu pada ambang kritis −0,4 meter dari soal, dengan batas tambahan dan
+                pengaruh hujan sebagai asumsi demonstrasi. Satuan hujan tidak dijelaskan pada header CSV sehingga
+                aplikasi mempertahankan skala asli. Model tidak mempertimbangkan angin, sumber api, kondisi vegetasi
+                atau ketidakpastian sensor secara lengkap. Hasil evaluasi tidak membuktikan akurasi ramalan kebakaran.
+                Aplikasi ini bukan alat peringatan resmi dan tidak menggantikan pemeriksaan lapangan maupun arahan
+                instansi berwenang.</p>
+            <h3>Sumber</h3>
+            <p>Soal UAS Sistem Informasi Kehutanan (2026); dataset dosen Sabangau; Mahdiyasa et al. (2025), <a
+                    href="https://doi.org/10.1016/j.ecoinf.2025.103532">Ecological Informatics</a>; Syam’ani (2025),
+                Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1; PP No. 57 Tahun 2016
+                (ambang sebagaimana dicantumkan dalam soal). Tidak menggunakan kode peatfr-web atau pustaka eksternal.
+            </p>
+        </section>
+    </main>
+    <footer>GambutGuard • Proyek akademik, bukan peringatan resmi.</footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
