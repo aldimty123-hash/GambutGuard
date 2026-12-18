@@ -26,8 +26,49 @@ Unggah isi folder ke repositori GitHub publik, import di Vercel, pilih framework
 ## Metode dan keterbatasan
 Interpolasi linier dan rata-rata bergerak tujuh hari, evaluasi RMSE dengan masking acak 10% berseed tetap. Regresi linier 14 titik untuk proyeksi empat langkah. WT >= -0.2 rendah; >= -0.4 sedang; >= -0.6 tinggi; sisanya ekstrem. Rf < 0.01 menaikkan satu kelas (maksimum ekstrem). Satuan hujan tidak ditentukan pada CSV. Aturan tambahan bersifat asumsi, bukan peringatan resmi. Lihat bagian metodologi pada aplikasi untuk sumber dan penjelasan lengkap.
 
-## Screenshot
-Tambahkan tangkapan layar aplikasi setelah dijalankan.
+## Dokumentasi Aplikasi
+
+### 1. Dashboard GambutGuard
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Simulasi Risiko Rendah
+![Risiko Rendah](screenshots/risiko-rendah.png)
+
+### 3. Simulasi Risiko Sedang
+![Risiko Sedang](screenshots/risiko-sedang.png)
+
+### 4. Simulasi Risiko Tinggi
+![Risiko Tinggi](screenshots/risiko-tinggi.png)
+
+### 5. Simulasi Risiko Ekstrem
+![Risiko Ekstrem](screenshots/risiko-ekstrem.png)
+
+### 6. Imputasi Interpolasi Linier
+![Imputasi](screenshots/imputasi.png)
+
+### 7. Imputasi Rata-rata Bergerak
+![Rata-rata Bergerak](screenshots/imputasi-rata-rata.png)
+
+### 8. Imputasi Suhu
+![Suhu](screenshots/imputasi-suhu.png)
+
+### 9. Imputasi Kelembapan Tanah
+![Kelembapan](screenshots/imputasi-kelembapan.png)
+
+### 10. Imputasi Curah Hujan
+![Curah Hujan](screenshots/imputasi-curah-hujan.png)
+
+### 11. Evaluasi RMSE
+![Evaluasi](screenshots/evaluasi.png)
+
+### 12. Proyeksi Muka Air Tanah
+![Proyeksi](screenshots/proyeksi.png)
+
+### 13. Metodologi
+![Metodologi](screenshots/metodologi.png)
+
+### 14. Tampilan Mobile
+![Mobile](screenshots/tampilan-mobile.png)
 
 ## Ringkasan hasil evaluasi
 | Variabel | RMSE linier | RMSE rata-rata bergerak |
